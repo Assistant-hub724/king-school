@@ -1,0 +1,567 @@
+{
+  "app": "king-school",
+  "version": 4,
+  "updatedAt": "2026-12-17T00:00:00.000Z",
+  "center": {
+    "name": "KING SCHOOL",
+    "slogan": "KINGSCHOOL LIDER LARTANLOVI",
+    "badge": "2024-yil 1-noyabrdan faoliyatda",
+    "founded": "2024-yil 1-noyabr",
+    "director": "Mansurbek Mamirov",
+    "manager": "Nurullo O‘ktamov",
+    "admin": "Mohina Alijonova",
+    "phone": "Asoschi qo‘shadi",
+    "address": "Shahrixon tumani markazi, Imkon kredit do‘koni oldida",
+    "telegram": "",
+    "instagram": "",
+    "site": "",
+    "graduates": "1000+",
+    "desc": "Zamonaviy bilim, xorijiy va aniq fanlar hamda IT yo‘nalishlarida yetuk kadrlarni tayyorlaydigan o‘quv markazi. Tashkil topgan kundan buyon minglab o‘quvchilar muvaffaqiyatli bitiruvchilarga aylandi."
+  },
+  "courses": [
+    {
+      "id": "c-en",
+      "cat": "Xorijiy til",
+      "name": "Ingliz tili"
+    },
+    {
+      "id": "c-en-beg",
+      "cat": "Ingliz tili",
+      "name": "Beginner",
+      "level": "0 dan boshlovchilar",
+      "desc": "Ingliz tilini noldan boshlovchilar uchun: alifbo, talaffuz, eng kerakli so‘zlar va oddiy gaplar."
+    },
+    {
+      "id": "c-en-ele",
+      "cat": "Ingliz tili",
+      "name": "Elementary",
+      "level": "Beginner tugatganlar",
+      "desc": "Asosiy grammatika, kundalik mavzularda oddiy suhbat va o‘qish."
+    },
+    {
+      "id": "c-en-pre",
+      "cat": "Ingliz tili",
+      "name": "Pre-Intermediate",
+      "level": "Elementary tugatganlar",
+      "desc": "Grammatikani mustahkamlash, so‘z boyligini oshirish, erkin gapirishga tayyorgarlik."
+    },
+    {
+      "id": "c-en-int",
+      "cat": "Ingliz tili",
+      "name": "Intermediate",
+      "level": "Pre-Intermediate tugatganlar",
+      "desc": "Murakkab grammatika, erkin suhbat, IELTS va CEFR ga tayyorgarlik poydevori."
+    },
+    {
+      "id": "c-en-ielts",
+      "cat": "Ingliz tili",
+      "name": "IELTS",
+      "level": "Intermediate va undan yuqori",
+      "desc": "Listening, Reading, Writing, Speaking bo‘limlari bo‘yicha xalqaro IELTS imtihoniga tayyorlov, mock testlar."
+    },
+    {
+      "id": "c-en-cefr",
+      "cat": "Ingliz tili",
+      "name": "CEFR",
+      "level": "Pre-Intermediate va undan yuqori",
+      "desc": "Milliy sertifikat (CEFR B1, B2, C1) imtihoniga tayyorlov va namunaviy testlar."
+    },
+    {
+      "id": "c-ru",
+      "cat": "Xorijiy til",
+      "name": "Rus tili"
+    },
+    {
+      "id": "c-ar",
+      "cat": "Xorijiy til",
+      "name": "Arab tili"
+    },
+    {
+      "id": "c-ko",
+      "cat": "Xorijiy til",
+      "name": "Koreys tili"
+    },
+    {
+      "id": "c-de",
+      "cat": "Xorijiy til",
+      "name": "Nemis tili"
+    },
+    {
+      "id": "c-ona",
+      "cat": "Gumanitar fan",
+      "name": "Ona tili va adabiyot"
+    },
+    {
+      "id": "c-tarix",
+      "cat": "Ijtimoiy fan",
+      "name": "Tarix"
+    },
+    {
+      "id": "c-kimyo",
+      "cat": "Tabiiy fan",
+      "name": "Kimyo"
+    },
+    {
+      "id": "c-bio",
+      "cat": "Tabiiy fan",
+      "name": "Biologiya"
+    },
+    {
+      "id": "c-komp",
+      "cat": "Raqamli savodxonlik",
+      "name": "Kompyuter savodxonligi"
+    },
+    {
+      "id": "c-it",
+      "cat": "Texnologiya",
+      "name": "IT dasturlash"
+    }
+  ],
+  "staff": [
+    {
+      "id": "dir-1",
+      "name": "Mansurbek Mamirov",
+      "role": "Direktor",
+      "direction": "Rahbariyat",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "mgr-1",
+      "name": "Nurullo O‘ktamov",
+      "role": "Menejer",
+      "direction": "Boshqaruv",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 88-180-10-40",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "adm-1",
+      "name": "Mohina Alijonova",
+      "role": "Admin",
+      "direction": "Ma’muriyat",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-1",
+      "name": "Abdushukurov Ahadjon",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 90-380-82-72",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-2",
+      "name": "Adxamova Mohinur",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 93-110-07-88",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-3",
+      "name": "Axmadaliyev Abdujalil",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 94-091-12-13",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-4",
+      "name": "Bekmirzayev Abdulhamid",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 97-861-66-44",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-5",
+      "name": "Botiraliyev Hojimurod",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 93-151-90-71",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-6",
+      "name": "Dadaxonova Gulzoda",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 91-066-02-26",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-7",
+      "name": "Ergashev Ravshan",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 94-005-18-86",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-8",
+      "name": "Ergashev Umidjon",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 90-760-05-73",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-9",
+      "name": "Ergasheva Madina",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 88-588-05-06",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-10",
+      "name": "Habibullayev Abdulhamit",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 97-988-64-44",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-11",
+      "name": "Homidov Mustafo",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 95-944-89-49",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-12",
+      "name": "Kamoldinova Mubina",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 90-757-01-12",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-13",
+      "name": "Karimov Shaxriyor Asliddin o'g'li",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 95-191-33-10",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-14",
+      "name": "Madaminov Shoxid",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 99-882-10-27",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-15",
+      "name": "Mahammatjanov Abdulaziz",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 93-152-01-13",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-16",
+      "name": "Malikov Sherzodbek",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 99-939-12-29",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-17",
+      "name": "Mamatyoqubova Irodaxon",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 99-326-94-07",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-18",
+      "name": "Maripova Rayhona",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 88-062-40-09",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-19",
+      "name": "Mavlanov Hayotbek",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 88-998-12-52",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-20",
+      "name": "Muhtorov Behruzbek",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 93-052-10-41",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-21",
+      "name": "Nematov Abduqodir",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 93-090-49-00",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-22",
+      "name": "Nishonova Faridaxon",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 93-789-15-31",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-23",
+      "name": "Nomonjonov Kamoldin",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 90-210-18-89",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-24",
+      "name": "Nomonov Nasibillo",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 88-884-10-79",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-25",
+      "name": "O'ktamov Nurulloh",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 88-180-10-40",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-26",
+      "name": "Qobulov Mashxurbek",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 50-706-35-11",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-27",
+      "name": "Qodirov Abrorbek",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 94-206-04-21",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-28",
+      "name": "Rashidov Islombek",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 91-878-03-02",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-29",
+      "name": "Sharofiddinov Davlatbek",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 94-103-24-30",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-30",
+      "name": "Sheraliyev Ziyodullo",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 90-547-20-29",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-31",
+      "name": "Soliyeva Durdona",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 95-116-18-86",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-32",
+      "name": "Vahobov Boburbek",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 33-731-17-21",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-33",
+      "name": "Xakimov Zuhriddin",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 77-233-22-88",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    },
+    {
+      "id": "t-34",
+      "name": "Yunusova Umida",
+      "role": "Ustoz",
+      "direction": "Ingliz tili",
+      "experience": "Tajriba kiritiladi",
+      "results": "Natijalar kiritiladi",
+      "phone": "+(998) 91-475-09-92",
+      "telegram": "",
+      "instagram": "",
+      "extraContact": ""
+    }
+  ],
+  "logo": ""
+}

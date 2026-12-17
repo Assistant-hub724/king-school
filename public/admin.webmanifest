@@ -1,0 +1,16 @@
+{
+  "id": "./admin.html",
+  "name": "KING School — Admin",
+  "short_name": "KS Admin",
+  "description": "Markaz, kurslar va xodimlar ma’lumotlarini tahrirlash, eksport va import qilish.",
+  "lang": "uz",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fc",
+  "theme_color": "#0b1d6b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

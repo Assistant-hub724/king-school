@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>KING School — Admin ilova</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1d6b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="KS Admin">
+  <link rel="manifest" href="admin.webmanifest">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <script type="module" src="/src/admin/main.ts"></script>
+</head>
+<body class="admin">
+  <aside class="sidebar" aria-label="Admin bo‘limlari">
+    <a class="brand" href="#/dashboard"><img id="sideLogo" src="logo.png" alt="KING School Academy"></a>
+    <div class="admin-tag">Admin ilova</div>
+    <nav class="side-nav" id="sideNav"></nav>
+    <div class="side-foot">
+      <div class="side-card" id="sideStatus"></div>
+      <div class="side-actions">
+        <button type="button" class="side-btn" id="installSide" hidden></button>
+        <a class="side-btn" href="./index.html" target="_blank" rel="noopener" id="openSite"></a>
+      </div>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <img class="t-logo" id="topLogo" src="logo.png" alt="">
+    <div class="t-name">Admin ilova<small id="topStatus"></small></div>
+    <div class="t-actions">
+      <button type="button" class="icon-btn" id="installTop" hidden></button>
+      <button type="button" class="icon-btn" data-act="preview" aria-label="Saytda ko‘rish" id="topPreview"></button>
+      <button type="button" class="icon-btn primary" data-act="export" aria-label="data.json yuklab olish" id="topExport"></button>
+    </div>
+  </header>
+
+  <main class="admin-main" id="view" tabindex="-1"></main>
+
+  <nav class="dock" id="dock" aria-label="Admin bo‘limlari"></nav>
+  <div id="modalRoot"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <noscript><p style="padding:24px;font-family:sans-serif">Admin ilova uchun JavaScript yoqilgan bo‘lishi kerak.</p></noscript>
+</body>
+</html>
