@@ -17,7 +17,19 @@ export interface Center {
   instagram: string;
   site: string;
   graduates: string;
+  /** Sertifikat olgan o‘quvchilar soni (natijalar kartasida) */
+  certified: string;
   desc: string;
+}
+
+/** Bosh sahifadagi «O‘quvchilarimiz natijalari» kartasi uchun */
+export interface Result {
+  id: string;
+  student: string;
+  exam: string;
+  score: string;
+  teacher?: string;
+  year?: string;
 }
 
 export interface Course {
@@ -54,6 +66,7 @@ export interface SiteData {
   center: Center;
   courses: Course[];
   staff: Staff[];
+  results: Result[];
   /** Bo‘sh bo‘lsa — standart logo.png; aks holda data: URL */
   logo: string;
 }

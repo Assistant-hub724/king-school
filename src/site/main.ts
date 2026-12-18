@@ -7,7 +7,7 @@ import { courseTeachers, isEnglish, isLead, loadDraft, loadPublished, logoSrc } 
 import { getLang, h, initLang, setLang, tr } from "../shared/i18n.ts";
 import { icon } from "../shared/icons.ts";
 import { closeModal, openModal } from "../shared/modal.ts";
-import { createDock, createSideNav, type NavController, type NavItem } from "../shared/nav.ts";
+import { createDock, createSideNav, setupSideToggle, type NavController, type NavItem } from "../shared/nav.ts";
 import { centerQrText, drawQr, framedPng, printQr, staffQrText } from "../shared/qr.ts";
 import { reveal } from "../shared/reveal.ts";
 import { ROLES, type Course, type SiteData, type Staff } from "../shared/types.ts";
@@ -20,6 +20,7 @@ let D: SiteData;
 const ui = { cat: "ALL", role: "ALL", dir: "ALL", q: "" };
 let instant = false;            // til almashtirilganda — animatsiyasiz qayta chizish
 let side: NavController, dock: NavController;
+let paintToggle: () => void = () => { /* boot’da almashtiriladi */ };
 
 const NAV: NavItem[] = [
   { id: "home", label: "Bosh sahifa", dockLabel: "Asosiy", icon: "home" },
@@ -91,6 +92,7 @@ function renderChrome(): void {
   document.querySelector(".skip")!.textContent = tr("Asosiy qismga o‘tish");
   side.relabel();
   dock.relabel();
+  paintToggle();
 }
 
 /* ================= Bosh qism ================= */
@@ -112,15 +114,59 @@ function renderHero(): void {
         ${fact(c.graduates || "—", "Bitiruvchilar")}${fact(String(D.courses.length), "Kurs va daraja")}${fact(String(teachers), "Malakali ustoz")}
       </dl>
     </div>
-    <div class="hero-visual" data-rv>
-      <button type="button" class="logo-stage" data-act="logo" aria-label="${h("Logotipni kattalashtirish")}">
-        <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
-        <img src="${esc(logoSrc(D))}" alt="${h(c.name)}" width="640" height="640">
-      </button>
-      <span class="float-chip fc1">${icon("award")}IELTS · CEFR</span>
-      <span class="float-chip fc2">${icon("qr")}${h("QR ma’lumotnoma")}</span>
-    </div>
+    <div class="hero-visual" data-rv>${resultsCard()}</div>
   </div>`;
+  startResults();
+}
+
+/* ---------- Natijalar kartasi: navbat bilan almashib turadi ---------- */
+let resIndex = 0, resTimer = 0;
+
+function resultsCard(): string {
+  const c = D.center, list = D.results;
+  if (resIndex >= list.length) resIndex = 0;
+  const slides = list.map((r, i) => `
+    <div class="res-slide${i === resIndex ? " on" : ""}" data-i="${i}" aria-hidden="${i !== resIndex}">
+      <span class="res-exam">${h(r.exam)}</span>
+      <span class="res-score">${esc(r.score)}</span>
+      <span class="res-name">${h(r.student)}</span>
+      ${r.teacher || r.year ? `<span class="res-meta">${[r.teacher ? `${h("Ustoz")}: ${h(r.teacher)}` : "", r.year ? esc(r.year) : ""].filter(Boolean).join(" · ")}</span>` : ""}
+    </div>`).join("");
+  return `
+  <section class="res-card" aria-roledescription="carousel" aria-label="${h("O‘quvchilarimiz natijalari")}">
+    <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+    <div class="res-head">
+      <span class="res-ic">${icon("award")}</span>
+      <div><b>${h("O‘quvchilarimiz natijalari")}</b><small>IELTS · CEFR · ${h("fan olimpiadalari")}</small></div>
+    </div>
+    ${list.length ? `<div class="res-stage" aria-live="polite">${slides}</div>
+      ${list.length > 1 ? `<div class="res-dots" role="group" aria-label="${h("Natijalar")}">${list.map((_, i) =>
+        `<button type="button" class="res-dot${i === resIndex ? " on" : ""}" data-act="res-dot" data-v="${i}" aria-label="${i + 1}-${h("natija")}"${i === resIndex ? ' aria-current="true"' : ""}></button>`).join("")}</div>` : ""}`
+    : `<div class="res-empty">${icon("sparkles", "i big")}<p>${h("Eng yaxshi natijalar tez orada shu yerda ko‘rinadi")}</p></div>`}
+    <div class="res-foot">
+      <div><b>${h(c.graduates || "—")}</b><span>${h("Bitiruvchi")}</span></div>
+      <div><b>${h(c.certified || String(list.length || "—"))}</b><span>${h("Sertifikatli o‘quvchi")}</span></div>
+    </div>
+  </section>`;
+}
+
+function showResult(i: number): void {
+  const n = D.results.length;
+  if (!n) return;
+  resIndex = (i + n) % n;
+  qsa(".res-slide").forEach(s => { const on = Number(s.dataset.i) === resIndex; s.classList.toggle("on", on); s.setAttribute("aria-hidden", String(!on)); });
+  qsa(".res-dot").forEach(d => { const on = Number(d.dataset.v) === resIndex; d.classList.toggle("on", on); if (on) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+}
+
+function startResults(): void {
+  clearInterval(resTimer);
+  if (D.results.length < 2 || reduced()) return;
+  resTimer = window.setInterval(() => {
+    const card = document.querySelector(".res-card");
+    // sichqoncha ustida yoki ichida fokus bo‘lsa — to‘xtab turadi
+    if (!card || card.matches(":hover, :focus-within") || document.hidden) return;
+    showResult(resIndex + 1);
+  }, 4200);
 }
 
 /* ================= Markaz haqida ================= */
@@ -537,6 +583,7 @@ function bindEvents(): void {
       case "lang": toggleLang(); break;
       case "register": goRegister("", "reg"); break;
       case "logo": logoModal(); break;
+      case "res-dot": showResult(Number(v)); startResults(); break;
       case "center-png": void qrAction("png", cText, c.name, c.slogan, c.name); break;
       case "center-print": void qrAction("print", cText, c.name, c.slogan, c.name); break;
       case "center-copy": void qrAction("copy", cText, c.name, c.slogan, c.name); break;
@@ -579,6 +626,7 @@ async function boot(): Promise<void> {
   const draft = preview ? loadDraft() : null;
   D = draft ?? (await loadPublished()).data;
 
+  paintToggle = setupSideToggle($("sideToggle"));
   side = createSideNav($("sideNav"), NAV, go);
   dock = createDock($("dock"), DOCK, go);
   setupInstall([$("installSide"), $("installTop")]);

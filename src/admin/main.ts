@@ -9,14 +9,14 @@ import { defaultData } from "../shared/defaults.ts";
 import { initLang } from "../shared/i18n.ts";
 import { icon } from "../shared/icons.ts";
 import { closeModal, confirmBox, openModal } from "../shared/modal.ts";
-import { createDock, createSideNav, type NavController, type NavItem } from "../shared/nav.ts";
+import { createDock, createSideNav, setupSideToggle, type NavController, type NavItem } from "../shared/nav.ts";
 import { reveal } from "../shared/reveal.ts";
-import { ROLES, type Center, type Course, type CourseField, type SiteData, type Staff } from "../shared/types.ts";
+import { ROLES, type Center, type Course, type CourseField, type Result, type SiteData, type Staff } from "../shared/types.ts";
 import {
   $, copyText, debounce, downloadFile, esc, initials, qsa, registerSW, setupInstall, store, telHref, tgHref, toast, uid
 } from "../shared/util.ts";
 
-type View = "dashboard" | "center" | "courses" | "staff" | "data";
+type View = "dashboard" | "center" | "courses" | "staff" | "results" | "data";
 const PUB_KEY = "ks_admin_published";
 const LEGACY_DONE = "ks_admin_legacy_done";
 
@@ -31,6 +31,7 @@ const NAV: NavItem[] = [
   { id: "center", label: "Markaz va logo", dockLabel: "Markaz", icon: "building" },
   { id: "courses", label: "Kurslar va narxlar", dockLabel: "Kurslar", icon: "book" },
   { id: "staff", label: "Xodimlar", icon: "users" },
+  { id: "results", label: "O‘quvchilar natijalari", dockLabel: "Natija", icon: "award" },
   { id: "data", label: "Eksport / Import", dockLabel: "Ma’lumot", icon: "file" }
 ];
 
@@ -102,7 +103,7 @@ function render(): void {
   side.setActive(view);
   dock.setActive(view);
   const v = $("view"), y = scrollY;
-  v.innerHTML = ({ dashboard, center: centerView, courses: coursesView, staff: staffView, data: dataView })[view]();
+  v.innerHTML = ({ dashboard, center: centerView, courses: coursesView, staff: staffView, results: resultsView, data: dataView })[view]();
   if (view === "courses") renderCourseRows();
   if (view === "staff") renderStaffRows();
   renderStatus();
@@ -125,7 +126,8 @@ function dashboard(): string {
     [!!telHref(c.phone), "Markaz telefoni kiritilgan", "Markaz telefoni kiritilmagan", "center"],
     [noPrice === 0, "Barcha kurslar narxi kiritilgan", `${noPrice} ta kursning narxi kiritilmagan`, "courses"],
     [noTime === 0, "Barcha kurslarda dars kunlari yoki vaqti bor", `${noTime} ta kursda dars kunlari va vaqti yo‘q`, "courses"],
-    [noPhone === 0, "Barcha xodimlarning telefoni bor", `${noPhone} ta xodimning telefoni kiritilmagan`, "staff"]
+    [noPhone === 0, "Barcha xodimlarning telefoni bor", `${noPhone} ta xodimning telefoni kiritilmagan`, "staff"],
+    [D.results.length > 0, `Bosh sahifada ${D.results.length} ta o‘quvchi natijasi ko‘rsatilmoqda`, "O‘quvchilar natijalari qo‘shilmagan — bosh sahifadagi karta bo‘sh turibdi", "results"]
   ];
   const legacy = !store.get(LEGACY_DONE) ? loadLegacy() : null;
   const stat = (ic: string, n: string | number, l: string) =>
@@ -179,6 +181,7 @@ const CENTER_FIELDS: [keyof Center, string, "text" | "textarea", string?][] = [
   ["instagram", "Instagram", "text", "@username"],
   ["site", "Sayt manzili", "text", "kingschool.uz"],
   ["graduates", "Bitiruvchilar soni", "text", "1000+"],
+  ["certified", "Sertifikatli o‘quvchilar soni", "text", "250+"],
   ["address", "Manzil", "textarea"],
   ["desc", "Markaz haqida qisqacha", "textarea"]
 ];
@@ -399,6 +402,79 @@ function staffModal(id?: string): void {
   });
 }
 
+/* ================= Natijalar (bosh sahifadagi karta) ================= */
+const EXAMS = ["IELTS", "CEFR", "SAT", "Milliy sertifikat", "Olimpiada", "DTM"];
+
+function resultsView(): string {
+  return `
+  ${pageHead("O‘quvchilar natijalari", "Bosh sahifaning o‘ng tomonidagi kartada navbat bilan ko‘rsatiladi. Eng yaxshilarini yuqoriga qo‘ying.",
+    `<span class="saved" id="savedHint">${icon("check")}Saqlandi</span><button class="btn btn-primary" data-act="r-add">${icon("plus")}Yangi natija</button>`)}
+  <div class="card pad" data-rv>
+    <div class="form-grid">
+      <label class="field"><span>Bitiruvchilar soni (kartaning pastida)</span><input data-center="graduates" value="${esc(D.center.graduates)}" placeholder="1000+"></label>
+      <label class="field"><span>Sertifikatli o‘quvchilar soni</span><input data-center="certified" value="${esc(D.center.certified)}" placeholder="Masalan: 250+"><small>Bo‘sh qolsa, ro‘yxatdagi natijalar soni ko‘rsatiladi.</small></label>
+    </div>
+  </div>
+  <div class="card table-card" data-rv>
+    <table class="tbl">
+      <thead><tr><th>O‘quvchi</th><th>Imtihon</th><th>Natija</th><th>Ustoz</th><th>Yil</th><th class="t-act"><span class="sr-only">Amallar</span></th></tr></thead>
+      <tbody>${D.results.map((r, i) => `<tr data-id="${esc(r.id)}">
+        <td class="t-name"><b>${esc(r.student)}</b></td>
+        <td data-label="Imtihon"><span class="badge">${esc(r.exam)}</span></td>
+        <td data-label="Natija"><b>${esc(r.score)}</b></td>
+        <td data-label="Ustoz">${r.teacher ? esc(r.teacher) : `<span class="muted">—</span>`}</td>
+        <td data-label="Yil">${r.year ? esc(r.year) : `<span class="muted">—</span>`}</td>
+        <td class="t-act"><div class="acts">
+          <button class="icon-btn sm" data-act="r-up" aria-label="Yuqoriga" ${i === 0 ? "disabled" : ""}>${icon("chevUp")}</button>
+          <button class="icon-btn sm" data-act="r-down" aria-label="Pastga" ${i === D.results.length - 1 ? "disabled" : ""}>${icon("chevDown")}</button>
+          <button class="icon-btn sm" data-act="r-edit" aria-label="Tahrirlash">${icon("edit")}</button>
+          <button class="icon-btn sm danger" data-act="r-del" aria-label="O‘chirish">${icon("trash")}</button>
+        </div></td></tr>`).join("") || `<tr><td colspan="6"><div class="empty">Hali natija qo‘shilmagan. «Yangi natija» tugmasini bosing — masalan, IELTS 7.5 olgan o‘quvchingizni.</div></td></tr>`}</tbody>
+    </table>
+  </div>`;
+}
+
+function resultModal(id?: string): void {
+  const r: Result = id ? { ...D.results.find(x => x.id === id)! } : { id: uid("r"), student: "", exam: "IELTS", score: "" };
+  const teachers = D.staff.filter(s => s.role === "Ustoz").map(s => s.name);
+  const field = (k: keyof Result, l: string, ph = "", extra = "") =>
+    `<label class="field"><span>${esc(l)}</span><input data-k="${k}" value="${esc(r[k] ?? "")}" placeholder="${esc(ph)}"${extra}></label>`;
+  const m = openModal(id ? "Natijani tahrirlash" : "Yangi natija", `
+    <div class="form-grid">
+      ${field("student", "O‘quvchi ism-familiyasi *", "Masalan: Aliyeva Madina")}
+      ${field("exam", "Imtihon", "IELTS", ' list="examList"')}
+      <datalist id="examList">${EXAMS.map(x => `<option value="${esc(x)}">`).join("")}</datalist>
+      ${field("score", "Natija (ball yoki daraja) *", "Masalan: 7.5 yoki C1")}
+      ${field("year", "Yil", String(new Date().getFullYear()), ' inputmode="numeric"')}
+      <label class="field full"><span>Ustozi</span><input data-k="teacher" value="${esc(r.teacher ?? "")}" placeholder="Ixtiyoriy" list="teacherList"></label>
+      <datalist id="teacherList">${teachers.map(x => `<option value="${esc(x)}">`).join("")}</datalist>
+    </div>`,
+    `<button class="btn btn-ghost" data-close>Bekor qilish</button><button class="btn btn-primary" data-save>${icon("check")}Saqlash</button>`, { width: 600 });
+  m.querySelector("[data-save]")!.addEventListener("click", () => {
+    const next: Result = { id: r.id, student: "", exam: "", score: "" };
+    qsa<HTMLInputElement>("[data-k]", m).forEach(el => {
+      const v = el.value.trim();
+      if (v) (next as unknown as Record<string, string>)[el.dataset.k!] = v;
+    });
+    if (!next.student) { toast("O‘quvchi ismini kiriting", "error"); m.querySelector<HTMLElement>('[data-k="student"]')!.focus(); return; }
+    if (!next.score) { toast("Natijani kiriting", "error"); m.querySelector<HTMLElement>('[data-k="score"]')!.focus(); return; }
+    next.exam ||= "IELTS";
+    if (id) D.results[D.results.findIndex(x => x.id === id)] = next; else D.results.push(next);
+    closeModal();
+    commit(id ? "Natija saqlandi" : "Natija qo‘shildi");
+    render();
+  });
+}
+
+function moveResult(id: string, dir: -1 | 1): void {
+  const i = D.results.findIndex(x => x.id === id), j = i + dir;
+  if (i < 0 || j < 0 || j >= D.results.length) return;
+  [D.results[i], D.results[j]] = [D.results[j]!, D.results[i]!];
+  commit();
+  render();
+  document.querySelector<HTMLElement>(`tr[data-id="${CSS.escape(id)}"] [data-act="${dir < 0 ? "r-up" : "r-down"}"]`)?.focus();
+}
+
 /* ================= Eksport / Import ================= */
 function dataView(): string {
   const legacy = loadLegacy();
@@ -408,7 +484,7 @@ function dataView(): string {
     <div class="card pad" data-rv>
       <span class="d-ic">${icon("download")}</span>
       <h3>Eksport</h3>
-      <p class="muted">Barcha ma’lumotlar (markaz, kurslar, xodimlar, logo) bitta <code>data.json</code> faylida. Saytda chiqishi uchun uni hostingga yuklang.</p>
+      <p class="muted">Barcha ma’lumotlar (markaz, kurslar, xodimlar, natijalar, logo) bitta <code>data.json</code> faylida. Saytda chiqishi uchun uni hostingga yuklang.</p>
       <div class="btn-row"><button class="btn btn-primary" data-act="export">${icon("download")}data.json yuklab olish</button>
         <button class="btn btn-ghost" data-act="copy-json">${icon("copy")}JSON nusxalash</button></div>
     </div>
@@ -498,6 +574,17 @@ function bindEvents(): void {
         }
         break;
       }
+      case "r-add": resultModal(); break;
+      case "r-edit": resultModal(rowId); break;
+      case "r-up": moveResult(rowId, -1); break;
+      case "r-down": moveResult(rowId, 1); break;
+      case "r-del": {
+        const r = D.results.find(x => x.id === rowId);
+        if (r && await confirmBox(`${r.student} (${r.exam} ${r.score}) natijasi o‘chirilsinmi?`, "O‘chirish", true)) {
+          D.results = D.results.filter(x => x.id !== rowId); commit("Natija o‘chirildi"); render();
+        }
+        break;
+      }
       case "s-add": staffModal(); break;
       case "s-edit": staffModal(rowId); break;
       case "s-del": {
@@ -561,6 +648,7 @@ async function boot(): Promise<void> {
     saveDraft(D);
     markPublished();
   }
+  setupSideToggle($("sideToggle"));
   side = createSideNav($("sideNav"), NAV, go, "#/");
   dock = createDock($("dock"), NAV, go);
   setupInstall([$("installSide"), $("installTop")]);

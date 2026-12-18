@@ -1,5 +1,5 @@
 // KING School — oflayn rejim uchun service worker
-const CACHE = 'king-school-v5';
+const CACHE = 'king-school-v6';
 const CORE = ['./', './index.html', './admin.html', './data.json', './logo.png', './icon-192.png', './icon-512.png',
   './manifest.webmanifest', './admin.webmanifest'];
 

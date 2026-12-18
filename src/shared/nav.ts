@@ -1,6 +1,32 @@
 /* Navigatsiya: chap sidebar (kompyuter) va suzuvchi shisha panel (telefon, iOS uslubida) */
 import { h } from "./i18n.ts";
 import { icon } from "./icons.ts";
+import { store } from "./util.ts";
+
+/* ---------------- Sidebar’ni ikonkalargacha kichraytirish (tanlov eslab qolinadi) ---------------- */
+const SIDE_KEY = "ks_side";
+export function setupSideToggle(btn: HTMLElement): () => void {
+  const root = document.documentElement;
+  const paint = () => {
+    const mini = root.classList.contains("side-mini");
+    btn.innerHTML = icon(mini ? "sideOpen" : "sideClose");
+    const label = h(mini ? "Sidebarni kengaytirish" : "Sidebarni kichraytirish");
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("aria-expanded", String(!mini));
+    btn.title = label;
+  };
+  root.classList.toggle("side-mini", store.get(SIDE_KEY) === "mini");
+  btn.addEventListener("click", () => {
+    const mini = !root.classList.contains("side-mini");
+    root.classList.toggle("side-mini", mini);
+    store.set(SIDE_KEY, mini ? "mini" : "full");
+    paint();
+    // faol belgi va panel joylashuvi yangi o‘lchamga moslashsin
+    setTimeout(() => dispatchEvent(new Event("resize")), 380);
+  });
+  paint();
+  return paint;
+}
 
 export interface NavItem { id: string; label: string; icon: string; dockLabel?: string }
 
@@ -14,7 +40,7 @@ export function createSideNav(el: HTMLElement, items: NavItem[], onSelect: (id: 
   let active = "";
   const render = () => {
     el.innerHTML = `<span class="side-ind" aria-hidden="true"></span>` + items.map(it =>
-      `<a class="side-link" href="${hrefPrefix}${it.id}" data-id="${it.id}">${icon(it.icon)}<span>${h(it.label)}</span></a>`).join("");
+      `<a class="side-link" href="${hrefPrefix}${it.id}" data-id="${it.id}" title="${h(it.label)}">${icon(it.icon)}<span>${h(it.label)}</span></a>`).join("");
     const prev = active;
     active = "";
     if (prev) setActive(prev, false);

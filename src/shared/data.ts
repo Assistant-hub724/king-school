@@ -1,6 +1,6 @@
 /* Ma’lumotlarni yuklash, tekshirish va saqlash */
 import { DATA_VERSION, EN_CAT, defaultData } from "./defaults.ts";
-import type { Center, Course, SiteData, Staff } from "./types.ts";
+import type { Center, Course, Result, SiteData, Staff } from "./types.ts";
 import { store, uid } from "./util.ts";
 
 export const DRAFT_KEY = "ks_admin_draft";
@@ -41,6 +41,17 @@ function normStaff(raw: unknown): Staff | null {
   };
 }
 
+function normResult(raw: unknown): Result | null {
+  if (!isObj(raw)) return null;
+  const student = str(raw.student, 120), score = str(raw.score, 40);
+  if (!student || !score) return null;
+  const r: Result = { id: str(raw.id, 60) || uid("r"), student, exam: str(raw.exam, 60) || "IELTS", score };
+  const teacher = str(raw.teacher, 120), year = str(raw.year, 20);
+  if (teacher) r.teacher = teacher;
+  if (year) r.year = year;
+  return r;
+}
+
 function uniqueIds<T extends { id: string }>(list: T[], prefix: string): T[] {
   const seen = new Set<string>();
   return list.map(x => {
@@ -74,12 +85,14 @@ export function normalizeData(raw: unknown): SiteData | null {
     ? uniqueIds(raw.courses.map(normCourse).filter((c): c is Course => !!c), "c") : def.courses;
   const staff = Array.isArray(raw.staff)
     ? uniqueIds(raw.staff.map(normStaff).filter((s): s is Staff => !!s), "s") : def.staff;
+  const results = Array.isArray(raw.results)
+    ? uniqueIds(raw.results.map(normResult).filter((r): r is Result => !!r), "r").slice(0, 50) : def.results;
 
   return {
     app: "king-school",
     version: DATA_VERSION,
     updatedAt: str(raw.updatedAt, 40) || new Date().toISOString(),
-    center, courses, staff,
+    center, courses, staff, results,
     logo: okLogo(raw.logo)
   };
 }

@@ -17,6 +17,7 @@ export const DEFAULT_CENTER: Center = {
   instagram: "",
   site: "",
   graduates: "1000+",
+  certified: "",
   desc: "Zamonaviy bilim, xorijiy va aniq fanlar hamda IT yo‘nalishlarida yetuk kadrlarni tayyorlaydigan o‘quv markazi. Tashkil topgan kundan buyon minglab o‘quvchilar muvaffaqiyatli bitiruvchilarga aylandi."
 };
 
@@ -85,7 +86,7 @@ export const DEFAULT_STAFF: Staff[] = [
   T("t-34", "Yunusova Umida", "+(998) 91-475-09-92")
 ];
 
-export const DATA_VERSION = 4;
+export const DATA_VERSION = 5;
 
 export function defaultData(): SiteData {
   return JSON.parse(JSON.stringify({
@@ -95,6 +96,7 @@ export function defaultData(): SiteData {
     center: DEFAULT_CENTER,
     courses: DEFAULT_COURSES,
     staff: DEFAULT_STAFF,
+    results: [],
     logo: ""
   })) as SiteData;
 }
